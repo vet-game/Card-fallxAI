@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* Use system sans-serif font only for digits so they have lining (uniform height) numerals */
+@font-face {
+  font-family: 'LiningDigits';
+  src: local('Helvetica Neue'), local('Arial'), local('sans-serif');
+  unicode-range: U+0030-0039, U+002B, U+002D, U+002E, U+002F, U+0025; /* 0-9 + - . / % */
+}
+
+:root {
+  --background: #0f0a1a;
+  --foreground: #e8e0d0;
+  --accent: #c9a84c;
+  --accent-dark: #8b6914;
+  --card-bg: #1a1225;
+  --modal-bg: #fef3c7;
+}
+
+html {
+  height: auto;
+  overflow-y: auto;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'LiningDigits', 'Georgia', 'Times New Roman', serif;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Card animations */
+@keyframes cardPlay {
+  0% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2) translateY(-20px); opacity: 0.8; }
+  100% { transform: scale(0.8) translateY(-40px); opacity: 0; }
+}
+
+@keyframes cardDraw {
+  0% { transform: scale(0.5) translateY(20px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(201, 168, 76, 0.3); }
+  50% { box-shadow: 0 0 20px rgba(201, 168, 76, 0.8); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(100%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-card-play { animation: cardPlay 0.5s ease-out forwards; }
+.animate-card-draw { animation: cardDraw 0.3s ease-out; }
+.animate-shake { animation: shake 0.3s ease-in-out; }
+.animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }
+.animate-slide-up { animation: slideUp 0.4s ease-out; }
+.animate-float { animation: float 3s ease-in-out infinite; }
+
+/* VFX overlay for card animations */
+.vfx-overlay {
+  position: absolute;
+  pointer-events: none;
+  z-index: 30;
+}
+
+/* Card hover effect */
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.05);
+  transition: transform 0.2s ease;
+  cursor: pointer;
+}
+
+.card-hover {
+  transition: transform 0.2s ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+::-webkit-scrollbar-thumb { background: var(--accent-dark); border-radius: 3px; }
+
+/* Modal backdrop blur */
+.modal-backdrop {
+  backdrop-filter: blur(4px);
+}

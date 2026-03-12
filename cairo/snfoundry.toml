@@ -1,0 +1,3 @@
+[sncast.default]
+account = "cardfallxai_deployer"
+url = "https://api.cartridge.gg/x/starknet/sepolia"
